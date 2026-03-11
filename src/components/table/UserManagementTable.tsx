@@ -82,6 +82,7 @@ export default function UserManagementTable() {
 
   // ─── TanStack table instance ─────────────────────────────────────────────
   // data=users is a stable ref from context state; userColumns is a module const
+  // eslint-disable-next-line react-hooks/incompatible-library
   const table = useReactTable({
     data: users,
     columns: userColumns,
@@ -110,7 +111,11 @@ export default function UserManagementTable() {
   const handleToggleExpand = useCallback((rowId: string) => {
     setExpandedRows((prev) => {
       const next = new Set(prev)
-      next.has(rowId) ? next.delete(rowId) : next.add(rowId)
+      if (next.has(rowId)) {
+        next.delete(rowId)
+      } else {
+        next.add(rowId)
+      }
       return next
     })
   }, [])
@@ -138,7 +143,7 @@ export default function UserManagementTable() {
     [updateUser]
   )
 
-  /** Reset all active filters, clear global search, and return to page 1 */
+  /** Reset all active filters and return to page 1 */
   const handleClearFilters = useCallback(() => {
     table.resetColumnFilters()
     table.setPageIndex(0)

@@ -2,7 +2,7 @@
  * TableToolbar.tsx
  *
  * Filter bar rendered above the user table.
- * Contains: global search input, role dropdown, status dropdown,
+ * Contains: role dropdown, status dropdown,
  * a live user count, and a clear-filters button.
  *
  * Why a separate component?
@@ -63,8 +63,6 @@ export default function TableToolbar({
 
         {/* Controls — stacked on mobile, inline row on sm+ */}
         <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
-
-          
           {/* Role exact-match filter (equalsString filterFn set on the column def) */}
           <select
             value={roleFilter}

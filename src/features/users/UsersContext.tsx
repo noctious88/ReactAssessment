@@ -46,6 +46,12 @@ const MAX_NAME_LENGTH = 20
 const isNonEmptyString = (value: unknown): value is string =>
   typeof value === 'string' && value.trim().length > 0
 
+const isValidEmail = (value: unknown): value is string => {
+  if (typeof value !== 'string') return false
+  const email = value.trim()
+  return email.includes('@') && email.split('@')[1]?.includes('.') === true
+}
+
 const normalizeName = (value: string): string => value.trim().slice(0, MAX_NAME_LENGTH)
 
 function isValidProject(project: unknown): project is UserProject {
@@ -73,7 +79,7 @@ function sanitizeUsers(input: unknown): UserRecord[] {
 
     const hasValidCoreFields =
       normalizedName.length > 0 &&
-      isNonEmptyString(user.email) &&
+      isValidEmail(user.email) &&
       typeof user.role === 'string' &&
       VALID_ROLES.includes(user.role as UserRole) &&
       typeof user.status === 'string' &&
@@ -173,6 +179,7 @@ export function UsersProvider({ children }: { children: ReactNode }) {
 // ─── Hooks ────────────────────────────────────────────────────────────────────
 
 /** Hook for components that DISPLAY user data */
+// eslint-disable-next-line react-refresh/only-export-components
 export function useUsersState(): UsersStateValue {
   const ctx = useContext(UsersStateContext)
   if (!ctx) throw new Error('useUsersState must be called inside <UsersProvider>')
@@ -180,6 +187,7 @@ export function useUsersState(): UsersStateValue {
 }
 
 /** Hook for components that only CALL updateUser — never re-renders from data changes */
+// eslint-disable-next-line react-refresh/only-export-components
 export function useUsersDispatch(): UsersDispatchValue {
   const ctx = useContext(UsersDispatchContext)
   if (!ctx) throw new Error('useUsersDispatch must be called inside <UsersProvider>')

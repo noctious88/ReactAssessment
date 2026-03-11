@@ -116,6 +116,24 @@ Why this pattern:
 - Components that only dispatch actions do not re-render on every state update
 - Improves render performance in table-heavy interfaces
 
+## Architecture Flow
+
+The table flow is intentionally linear so data integrity and rendering performance stay predictable:
+
+1. Import and sanitize raw data
+2. Keep sanitized users in context state
+3. Build TanStack table row models from context users
+4. Render memoized row components from the row model
+5. Validate inline edits and patch only the target user
+6. Recompute derived rows (filter/sort/page) and update only impacted rows
+
+In short:
+
+- Input boundary: sanitization and normalization
+- State boundary: context owns source-of-truth users
+- View boundary: TanStack derives presentation row models
+- Update boundary: validated patch updates with stable callbacks
+
 ## Local Development
 
 ### Prerequisites

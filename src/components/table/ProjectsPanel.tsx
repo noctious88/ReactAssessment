@@ -32,6 +32,8 @@ type Props = {
 }
 
 const ProjectsPanel = memo(function ProjectsPanel({ projects, colSpan, wasEdited }: Props) {
+  const safeProjects = Array.isArray(projects) ? projects : []
+
   return (
     <tr>
       {/* Spacer aligns with the expand-toggle column header */}
@@ -39,12 +41,12 @@ const ProjectsPanel = memo(function ProjectsPanel({ projects, colSpan, wasEdited
 
       <td colSpan={colSpan} className={`px-3 pb-4 pt-2 sm:px-6 ${wasEdited ? 'bg-amber-50' : 'bg-slate-50'}`}>
         <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
-          Projects ({projects.length})
+          Projects ({safeProjects.length})
         </p>
 
         {/* ── Mobile: card list ── */}
         <div className="flex flex-col gap-1.5 sm:hidden">
-          {projects.map((p) => (
+          {safeProjects.map((p) => (
             <div
               key={p.id}
               className="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-3 py-2"
@@ -78,7 +80,7 @@ const ProjectsPanel = memo(function ProjectsPanel({ projects, colSpan, wasEdited
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 bg-white">
-              {projects.map((p) => (
+              {safeProjects.map((p) => (
                 <tr key={p.id} className="hover:bg-slate-50">
                   <td className="px-4 py-2 font-medium text-slate-800">{p.name}</td>
                   <td className="px-4 py-2">

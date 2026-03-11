@@ -60,7 +60,8 @@ const UserRow = memo(function UserRow({
   onCommit,
 }: Props) {
   const user        = row.original
-  const hasProjects = user.projects.length > 0
+  const projects = Array.isArray(user.projects) ? user.projects : []
+  const hasProjects = projects.length > 0
 
   return (
     <tr
